@@ -1,0 +1,124 @@
+# Error Code Registry for Embedded Debug MCP Server
+
+errors:
+  # Printer Errors (HW)
+  - code: E_B01
+    description: Printer paper empty
+    type: HW
+    severity: warning
+    
+  - code: E_B02
+    description: Printer overheat
+    type: HW
+    severity: error
+    
+  - code: E_B03
+    description: Cover open
+    type: HW
+    severity: warning
+    
+  - code: E_B04
+    description: Printer error
+    type: HW
+    severity: error
+    
+  - code: E_B05
+    description: Cutter error
+    type: HW
+    severity: error
+
+  # QR Reader Errors
+  - code: E_AFE
+    description: QR Reader not connected
+    type: USB
+    severity: error
+    
+  - code: E_AFF
+    description: QR Reader abnormal
+    type: USB
+    severity: error
+    
+  - code: E_A01
+    description: Read error
+    type: QR
+    severity: warning
+    
+  - code: E_A02
+    description: Security check failed
+    type: QR
+    severity: error
+
+  # Network Errors
+  - code: E_10040002
+    description: LAN disconnected
+    type: NETWORK
+    severity: error
+    
+  - code: E_10040004
+    description: LAN IP invalid/timeout
+    type: NETWORK
+    severity: error
+    
+  - code: E_10040008
+    description: Network error
+    type: NETWORK
+    severity: error
+
+  # Memory Errors
+  - code: E_OUT_OF_MEMORY
+    description: Out of memory
+    type: MEMORY
+    severity: critical
+
+  # USB Errors
+  - code: E_USB_FAILED
+    description: USB operation failed
+    type: USB
+    severity: error
+    
+  - code: E_USB_DISCONNECTED
+    description: USB disconnected
+    type: USB
+    severity: error
+    
+  - code: E_USB_DEV_TIMEOUT
+    description: USB device timeout
+    type: USB
+    severity: error
+
+  # POS Errors
+  - code: E_POS_PROCESSING
+    description: POS processing
+    type: POS
+    severity: info
+    
+  - code: E_POS_TIME_OUT
+    description: POS timeout
+    type: POS
+    severity: error
+    
+  - code: E_POS_INTERRUPTED
+    description: POS interrupted
+    type: POS
+    severity: warning
+
+  # QR Processing Errors
+  - code: E_QR_READING
+    description: Reading in progress
+    type: QR
+    severity: info
+    
+  - code: E_QR_DEVICE
+    description: Device error
+    type: QR
+    severity: error
+    
+  - code: E_QR_ECC
+    description: ECC error
+    type: QR
+    severity: error
+    
+  - code: E_QR_TIMEOUT
+    description: Timeout
+    type: QR
+    severity: error

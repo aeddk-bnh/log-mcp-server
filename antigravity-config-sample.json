@@ -1,0 +1,81 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "description": "Cấu hình MCP Server cho Antigravity IDE - Embedded Debug",
+    "antigravity.mcpServers": {
+        "embedded-debug": {
+            "command": "python",
+            "args": [
+                "d:\\pos\\embedded-debug-mcp\\src\\embedded_debug_mcp\\server.py"
+            ],
+            "description": "MCP Server for debugging embedded devices via serial",
+            "autoStart": true,
+            "env": {}
+        }
+    },
+    "_comment1": "============================================",
+    "_comment2": "HƯỚNG DẪN SỬ DỤNG",
+    "_comment3": "============================================",
+    "_instruction1": "1. Copy nội dung file này",
+    "_instruction2": "2. Mở settings.json của Antigravity IDE:",
+    "_instruction3": "   - Nhấn Ctrl+Shift+P",
+    "_instruction4": "   - Gõ: Preferences: Open User Settings (JSON)",
+    "_instruction5": "3. Paste vào phần settings.json",
+    "_instruction6": "4. Sửa đường dẫn 'd:\\pos\\embedded-debug-mcp\\...' thành đường dẫn thực tế",
+    "_instruction7": "5. Lưu file (Ctrl+S)",
+    "_instruction8": "6. Reload window: Ctrl+Shift+P → Developer: Reload Window",
+    "_instruction9": "7. Kiểm tra: Nhìn góc dưới phải, thấy 🔌 màu xanh",
+    "_example_windows": {
+        "comment": "Ví dụ đường dẫn Windows",
+        "path": "d:\\pos\\embedded-debug-mcp\\src\\embedded_debug_mcp\\server.py"
+    },
+    "_example_linux": {
+        "comment": "Ví dụ đường dẫn Linux/Mac",
+        "path": "/home/user/embedded-debug-mcp/src/embedded_debug_mcp/server.py"
+    },
+    "_advanced_config": {
+        "comment": "Cấu hình nâng cao (không bắt buộc)",
+        "embedded-debug-advanced": {
+            "command": "python",
+            "args": [
+                "d:\\pos\\embedded-debug-mcp\\src\\embedded_debug_mcp\\server.py"
+            ],
+            "description": "Embedded Debug with custom config",
+            "autoStart": false,
+            "env": {
+                "ERROR_CONFIG": "d:\\pos\\config\\custom_errors.yaml",
+                "LOG_LEVEL": "DEBUG",
+                "DEVICE_PORT": "COM3"
+            }
+        }
+    },
+    "_multiple_devices": {
+        "comment": "Nếu có nhiều thiết bị",
+        "device-1": {
+            "command": "python",
+            "args": [
+                "d:\\pos\\embedded-debug-mcp\\src\\embedded_debug_mcp\\server.py"
+            ],
+            "description": "Device 1 - Payment Terminal",
+            "env": {
+                "DEVICE_ID": "1"
+            }
+        },
+        "device-2": {
+            "command": "python",
+            "args": [
+                "d:\\pos\\embedded-debug-mcp\\src\\embedded_debug_mcp\\server.py"
+            ],
+            "description": "Device 2 - Printer",
+            "env": {
+                "DEVICE_ID": "2"
+            }
+        }
+    },
+    "_troubleshooting": {
+        "comment": "Nếu gặp lỗi",
+        "problem_1": "Server không khởi động → Kiểm tra Python đã cài chưa (python --version)",
+        "problem_2": "Không tìm thấy module → Chạy: pip install -e . trong thư mục project",
+        "problem_3": "Đường dẫn sai → Kiểm tra file server.py có tồn tại không",
+        "problem_4": "AI không thấy tools → Restart server: Ctrl+Shift+P → MCP: Restart Server"
+    }
+}

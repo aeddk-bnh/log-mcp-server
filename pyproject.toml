@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "embedded-debug-mcp"
+version = "0.1.0"
+description = "MCP server for debugging embedded devices via serial communication"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    {name = "Your Name", email = "your.email@example.com"}
+]
+keywords = ["mcp", "embedded", "debug", "serial", "uart"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Debuggers",
+    "Topic :: System :: Hardware",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "fastmcp>=0.1.0",
+    "pyserial>=3.5",
+    "pyserial-asyncio>=0.6",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/embedded-debug-mcp"
+Repository = "https://github.com/yourusername/embedded-debug-mcp"
+Documentation = "https://github.com/yourusername/embedded-debug-mcp#readme"
+
+[project.scripts]
+embedded-debug-mcp = "embedded_debug_mcp.server:main"
+
+[tool.setuptools]
+packages = ["embedded_debug_mcp"]
+package-dir = {"" = "src"}
+
+[tool.setuptools.package-data]
+embedded_debug_mcp = ["*.yaml"]
